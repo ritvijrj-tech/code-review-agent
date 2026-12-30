@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8010:8010"
+    env_file:
+      - .env
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+      - ./reports:/app/reports
+
+volumes:
+  hf-cache:
